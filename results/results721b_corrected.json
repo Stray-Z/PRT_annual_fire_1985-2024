@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "best_epoch": 82,
+  "val_miou": 78.36,
+  "n_train": 1478,
+  "n_val": 423,
+  "n_test": 211,
+  "batch": 8,
+  "lr0": 0.001,
+  "epochs": 150,
+  "aug": "hflip+vflip",
+  "test": {
+    "conf": [
+      282398,
+      44226,
+      33234,
+      281071
+    ],
+    "fire": {
+      "P": 89.47,
+      "R": 86.46,
+      "F1": 87.94,
+      "IoU": 78.47
+    },
+    "nonfire": {
+      "P": 86.4,
+      "R": 89.43,
+      "F1": 87.89,
+      "IoU": 78.4
+    },
+    "macro": {
+      "P": 87.94,
+      "R": 87.94,
+      "F1": 87.91
+    },
+    "mIoU": 78.44,
+    "OA": 87.91
+  },
+  "val": {
+    "conf": [
+      500443,
+      96970,
+      48857,
+      558313
+    ],
+    "fire": {
+      "P": 91.11,
+      "R": 83.77,
+      "F1": 87.28,
+      "IoU": 77.44
+    },
+    "nonfire": {
+      "P": 85.2,
+      "R": 91.95,
+      "F1": 88.45,
+      "IoU": 79.29
+    },
+    "macro": {
+      "P": 88.15,
+      "R": 87.86,
+      "F1": 87.87
+    },
+    "mIoU": 78.36,
+    "OA": 87.89
+  },
+  "train_seen": {
+    "conf": [
+      239061,
+      27304,
+      17501,
+      240000
+    ],
+    "fire": {
+      "P": 93.18,
+      "R": 89.75,
+      "F1": 91.43,
+      "IoU": 84.22
+    },
+    "nonfire": {
+      "P": 89.79,
+      "R": 93.2,
+      "F1": 91.46,
+      "IoU": 84.27
+    },
+    "macro": {
+      "P": 91.48,
+      "R": 91.48,
+      "F1": 91.45
+    },
+    "mIoU": 84.24,
+    "OA": 91.45
+  },
+  "note": "Class definitions: class 0 = wildfire-related forest loss, class 1 = non-fire. The original training script (train721b.py) swapped the per-class keys for P/R/F1/IoU (it treated conf[3] as the fire TP); macro P/R/F1, mIoU and OA were unaffected, and checkpoint selection (val mIoU) was unaffected. This file reports class-corrected metrics."
+}
